@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT Hafidz Olivia Meubel (HOM) — Furniture Manufacturing & Interior Fit-Out</title>
+    
+        <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#071120',
+                            900: '#0F223D',
+                            800: '#17335B',
+                        },
+                        brand: {
+                            orange: '#EA580C',
+                            amber: '#F59E0B',
+                            cream: '#FAF9F6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bg-arch-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-slate-800 antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- 1. NAVBAR GLASSMORPHISM -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#beranda" class="flex items-center gap-3.5 group">
+                <img src="assets/logo-hom.png" alt="Logo PT Hafidz Olivia Meubel" class="h-11 sm:h-12 w-auto object-contain">
+                <div>
+                    <span class="block font-display font-extrabold text-navy-950 text-xs sm:text-[15px] tracking-wide">PT HAFIDZ OLIVIA MEUBLE</span>
+                    <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-slate-500 font-semibold mt-0.5">Furniture & Interior Fit-Out</span>
+                </div>
+            </a>
+
+            
+            <!-- Navigasi Desktop -->
+            <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#beranda" data-i18n="nav_home" class="hover:text-navy-950 transition">Beranda</a>
+                <a href="#tentang" data-i18n="nav_about" class="hover:text-navy-950 transition">Tentang Kami</a>
+                <a href="#layanan" data-i18n="nav_services" class="hover:text-navy-950 transition">Layanan</a>
+                <a href="#katalog" data-i18n="nav_catalog" class="hover:text-navy-950 transition">Katalog</a>
+                <a href="#keunggulan" data-i18n="nav_why" class="hover:text-navy-950 transition">Keunggulan</a>
+                <a href="#organisasi" data-i18n="nav_org" class="hover:text-navy-950 transition">Organisasi</a>
+            </div>
+
+            <!-- Tombol Bahasa & CTA Desktop -->
+            <div class="hidden lg:flex items-center gap-3">
+                <!-- Switcher ID / EN -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-full border border-slate-200 text-xs font-display font-bold">
+                    <button onclick="setLanguage('id')" id="btn-id-desktop" class="px-3 py-1 rounded-full bg-navy-900 text-white transition">ID</button>
+                    <button onclick="setLanguage('en')" id="btn-en-desktop" class="px-3 py-1 rounded-full text-slate-600 hover:text-navy-950 transition">EN</button>
+                </div>
+
+                <a href="#kontak" data-i18n="nav_cta" class="bg-navy-900 hover:bg-brand-orange text-white font-display font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition duration-300">
+                    Konsultasi Proyek
+                </a>
+            </div>
+
+            <!-- Kontrol Mobile (Language + Hamburger) -->
+            <div class="flex items-center gap-2 lg:hidden">
+                <div class="flex items-center bg-slate-100 p-0.5 rounded-full border border-slate-200 text-[11px] font-display font-bold">
+                    <button onclick="setLanguage('id')" id="btn-id-mobile" class="px-2.5 py-1 rounded-full bg-navy-900 text-white transition">ID</button>
+                    <button onclick="setLanguage('en')" id="btn-en-mobile" class="px-2.5 py-1 rounded-full text-slate-600 transition">EN</button>
+                </div>
+
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2 rounded-lg text-navy-950 hover:bg-slate-100 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-5 space-y-3 shadow-xl">
+            <a href="#beranda" data-i18n="nav_home" class="block py-1.5 text-slate-700 font-medium hover:text-brand-orange">Beranda</a>
+            <a href="#tentang" data-i18n="nav_about" class="block py-1.5 text-slate-700 font-medium hover:text-brand-orange">Tentang Kami</a>
+            <a href="#layanan" data-i18n="nav_services" class="block py-1.5 text-slate-700 font-medium hover:text-brand-orange">Layanan</a>
+            <a href="#katalog" data-i18n="nav_catalog" class="block py-1.5 text-slate-700 font-medium hover:text-brand-orange">Katalog Produk</a>
+            <a href="#keunggulan" data-i18n="nav_why" class="block py-1.5 text-slate-700 font-medium hover:text-brand-orange">Keunggulan</a>
+            <a href="#organisasi" data-i18n="nav_org" class="block py-1.5 text-slate-700 font-medium hover:text-brand-orange">Struktur Organisasi</a>
+            <div class="pt-2">
+                <a href="#kontak" data-i18n="nav_cta" class="block text-center bg-navy-900 text-white font-semibold py-3 rounded-xl">Konsultasi Proyek</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION ELEGAN -->
+    <section id="beranda" class="relative pt-32 pb-24 lg:pt-40 lg:pb-32 bg-navy-950 bg-arch-grid text-white overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Teks -->
+                <div class="lg:col-span-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-medium text-brand-amber mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-amber animate-pulse"></span>
+                        <span data-i18n="hero_badge">Resmi Bersertifikat TKDN Kemenperin & SVLK</span>
+                    </div>
+                    
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] mb-6">
+                        <span data-i18n="hero_title_1">Presisi Manufaktur Furnitur &</span>
+                        <span data-i18n="hero_title_2" class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-amber-500">Interior Terpadu.</span>
+                    </h1>
+                    
+                    <p data-i18n="hero_desc" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-9 font-light">
+                        Mitra strategis instansi pemerintah, dunia pendidikan, perkantoran, dan ruang komersial dalam mewujudkan furnitur ergonomis, kokoh, serta tata ruang berstandar tinggi.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#katalog" data-i18n="hero_btn_1" class="bg-brand-orange hover:bg-orange-500 text-white font-display font-semibold px-8 py-4 rounded-full shadow-lg shadow-orange-600/25 transition duration-300">
+                            Jelajahi Katalog
+                        </a>
+                        <a href="#tentang" data-i18n="hero_btn_2" class="px-8 py-4 rounded-full border border-white/25 hover:bg-white/10 text-white font-display font-medium transition duration-300">
+                            Profil Perusahaan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Gedung / Workshop -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl p-1.5 bg-gradient-to-b from-white/25 to-white/5 border border-white/15 shadow-2xl">
+                        <div class="aspect-[16/10] rounded-2xl bg-navy-900 overflow-hidden relative">
+                            <img src="assets/gedung-hom.jpeg" alt="Workshop & Kantor PT Hafidz Olivia Meubel" class="w-full h-full object-cover">
+                        </div>  
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TRUST & COMPLIANCE BAR -->
+    <section class="bg-white border-b border-slate-200/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
+                    <div>
+                        <p data-i18n="trust_1_sub" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Sertifikasi</p>
+                        <p data-i18n="trust_1_title" class="font-display font-bold text-navy-950 text-sm sm:text-base">TKDN & SVLK Resmi</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-navy-900 shrink-0"></span>
+                    <div>
+                        <p data-i18n="trust_2_sub" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Rekam Jejak</p>
+                        <p data-i18n="trust_2_title" class="font-display font-bold text-navy-950 text-sm sm:text-base">Instansi Pendidikan & Pemerintah</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
+                    <div>
+                        <p data-i18n="trust_3_sub" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Fasilitas</p>
+                        <p data-i18n="trust_3_title" class="font-display font-bold text-navy-950 text-sm sm:text-base">Workshop Besi & Kayu Mandiri</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-navy-900 shrink-0"></span>
+                    <div>
+                        <p data-i18n="trust_4_sub" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Layanan</p>
+                        <p data-i18n="trust_4_title" class="font-display font-bold text-navy-950 text-sm sm:text-base">One-Stop Interior Fit-Out</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. COMPANY OVERVIEW & VISI MISI DENGAN BACKGROUND FOTO -->
+    <section id="tentang" class="relative py-24 bg-cover bg-center bg-no-repeat reveal" style="background-image: linear-gradient(to right, rgba(11, 25, 44, 0.92) 30%, rgba(11, 25, 44, 0.75) 100%), url('assets/workshop-bg.jpeg');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-14 items-start">
+                
+                <!-- Narasi Perusahaan (Teks Putih Agar Kontras) -->
+                <div class="lg:col-span-7">
+                    <p data-i18n="about_tag" class="text-brand-orange font-display font-bold text-xs uppercase tracking-[0.2em] mb-3">
+                        Company Overview
+                    </p>
+                    <h2 data-i18n="about_title" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-6 leading-snug">
+                        Membangun Ruang Belajar & Ruang Kerja yang Inspiratif.
+                    </h2>
+                    <div class="space-y-4 text-slate-200 leading-relaxed text-[15px] sm:text-base font-light">
+                        <p data-i18n="about_p1">
+                            <strong class="text-white font-semibold">PT Hafidz Olivia Meubel (HOM)</strong> adalah perusahaan manufaktur furnitur (meubel) kustom serta layanan penataan ruang (interior fit-out & renovasi) yang berbasis di Jatinangor, Kabupaten Sumedang. Berdiri sejak tahun 2024, kami hadir sebagai mitra strategis bagi instansi pemerintah, sektor komersial, maupun hunian pribadi.
+                        </p>
+                        <p data-i18n="about_p2">
+                            Berbekal rekam jejak penyelesaian proyek pengadaan furnitur pendidikan skala besar untuk Dinas Pendidikan, kami membuktikan kapabilitas penuh dalam produksi massal berstandar ergonomi ketat, manajemen rantai pasok terukur, serta ketepatan waktu pengiriman.
+                        </p>
+                        <p data-i18n="about_p3">
+                            Melalui layanan satu pintu (one-stop solution), klien tidak perlu berkoordinasi dengan banyak vendor berbeda—mulai dari pekerjaan sipil, partisi, plafon, hingga pengisian furnitur kustom ditangani secara terintegrasi oleh tim ahli kami.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Pilar Kapabilitas (Kartu Glassmorphism / Transparan) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Card 1 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 shadow-lg hover:bg-white/15 transition duration-300">
+                        <div class="flex items-start gap-4">
+                            <span class="font-display font-extrabold text-brand-orange text-lg">01</span>
+                            <div>
+                                <h3 data-i18n="pillar_1_title" class="font-display font-bold text-white text-base mb-1">
+                                    Rekam Jejak Pengadaan Skala Besar
+                                </h3>
+                                <p data-i18n="pillar_1_desc" class="text-sm text-slate-300 leading-relaxed">
+                                    Teruji menyelesaikan kontrak pengadaan furnitur pendidikan untuk instansi pemerintah dengan kepatuhan spesifikasi penuh.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 shadow-lg hover:bg-white/15 transition duration-300">
+                        <div class="flex items-start gap-4">
+                            <span class="font-display font-extrabold text-brand-orange text-lg">02</span>
+                            <div>
+                                <h3 data-i18n="pillar_2_title" class="font-display font-bold text-white text-base mb-1">
+                                    Workshop & Mesin Berkapasitas Tinggi
+                                </h3>
+                                <p data-i18n="pillar_2_desc" class="text-sm text-slate-300 leading-relaxed">
+                                    Didukung tenaga ahli (Man Power) terlatih serta lini produksi fabrikasi besi, kayu, dan finishing mandiri.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 shadow-lg hover:bg-white/15 transition duration-300">
+                        <div class="flex items-start gap-4">
+                            <span class="font-display font-extrabold text-brand-orange text-lg">03</span>
+                            <div>
+                                <h3 data-i18n="pillar_3_title" class="font-display font-bold text-white text-base mb-1">
+                                    Layanan Terpadu Interior Fit-Out
+                                </h3>
+                                <p data-i18n="pillar_3_desc" class="text-sm text-slate-300 leading-relaxed">
+                                    Solusi menyeluruh dari perencanaan desain ruang, renovasi sipil, hingga instalasi meubel kustom siap pakai.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4B. VISI & MISI PERUSAHAAN -->
+    <section id="visi-misi" class="py-20 bg-brand-cream reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Visi -->
+                <div class="lg:col-span-5 bg-navy-900 text-white p-9 sm:p-10 rounded-3xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-brand-amber/15 rounded-full blur-2xl"></div>
+                    <div>
+                        <span data-i18n="vision_tag" class="inline-block text-xs font-display font-bold uppercase tracking-widest text-brand-amber border border-brand-amber/40 px-3 py-1 rounded-full mb-6">
+                            Visi Perusahaan
+                        </span>
+                        <h3 data-i18n="vision_title" class="font-display text-2xl font-bold leading-snug mb-4">
+                            Menjadi Perusahaan Manufaktur Furnitur Terkemuka di Indonesia
+                        </h3>
+                        <p data-i18n="vision_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+                            Diakui atas standar presisi tinggi, kapasitas produksi yang handal, serta ketepatan waktu dalam setiap solusi penataan ruang.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400">
+                        PT Hafidz Olivia Meubel — Jatinangor, Sumedang
+                    </div>
+                </div>
+
+                <!-- Misi -->
+                <div class="lg:col-span-7 bg-white border border-slate-200/90 p-9 sm:p-10 rounded-3xl shadow-sm">
+                    <span data-i18n="mission_tag" class="inline-block text-xs font-display font-bold uppercase tracking-widest text-navy-900 bg-slate-100 px-3 py-1 rounded-full mb-6">
+                        Misi Perusahaan
+                    </span>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-orange-50 text-brand-orange font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</div>
+                            <div>
+                                <h4 data-i18n="mission_1_title" class="font-display font-bold text-navy-950 text-base">Kualitas Produk & Layanan Terpadu</h4>
+                                <p data-i18n="mission_1_desc" class="text-sm text-slate-600 mt-1 leading-relaxed">Menghadirkan furnitur berstandar tinggi dan solusi ruang yang fungsional, kokoh, serta estetis.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-orange-50 text-brand-orange font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</div>
+                            <div>
+                                <h4 data-i18n="mission_2_title" class="font-display font-bold text-navy-950 text-base">Kapasitas & Ketepatan Waktu</h4>
+                                <p data-i18n="mission_2_desc" class="text-sm text-slate-600 mt-1 leading-relaxed">Mengoptimalkan Man Power, mesin produksi, dan manajemen lini kerja untuk memenuhi tenggat waktu proyek skala kecil maupun massal.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-orange-50 text-brand-orange font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</div>
+                            <div>
+                                <h4 data-i18n="mission_3_title" class="font-display font-bold text-navy-950 text-base">Kemitraan Jangka Panjang</h4>
+                                <p data-i18n="mission_3_desc" class="text-sm text-slate-600 mt-1 leading-relaxed">Membangun kepercayaan klien melalui transparansi anggaran, kepatuhan spesifikasi kontrak, dan layanan purna jual yang responsif.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. OUR SERVICES -->
+    <section id="layanan" class="py-24 bg-white border-y border-slate-200/70 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section: Rata Tengah -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p data-i18n="srv_tag" class="text-brand-orange font-display font-bold text-xs uppercase tracking-[0.2em] mb-2">
+                    OUR SERVICES
+                </p>
+                <h2 data-i18n="srv_title" class="font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">
+                    Lini Layanan Utama
+                </h2>
+                <p data-i18n="srv_sub" class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+                    Dirancang fleksibel untuk memenuhi standar pengadaan instansi maupun kebutuhan desain arsitektural kustom.
+                </p>
+                <div class="w-12 h-1 bg-brand-orange mx-auto mt-5 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group bg-brand-cream hover:bg-navy-900 p-8 sm:p-9 rounded-3xl border border-slate-200/80 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 text-navy-950 group-hover:text-brand-amber flex items-center justify-center font-display font-bold text-lg shadow-sm mb-8 transition">
+                        01
+                    </div>
+                    <h3 data-i18n="srv_1_title" class="font-display text-xl font-bold text-navy-950 group-hover:text-white mb-3 transition">
+                        Meubel Sekolah & Pendidikan
+                    </h3>
+                    <p data-i18n="srv_1_desc" class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition">
+                        Produksi meja kursi siswa ergonomis, meja guru, meja diskusi modular, meja lab komputer, lemari arsip kelas, hingga perlengkapan ruang UKS.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-brand-cream hover:bg-navy-900 p-8 sm:p-9 rounded-3xl border border-slate-200/80 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 text-navy-950 group-hover:text-brand-amber flex items-center justify-center font-display font-bold text-lg shadow-sm mb-8 transition">
+                        02
+                    </div>
+                    <h3 data-i18n="srv_2_title" class="font-display text-xl font-bold text-navy-950 group-hover:text-white mb-3 transition">
+                        Meubel Kantor & Komersial
+                    </h3>
+                    <p data-i18n="srv_2_desc" class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition">
+                        Pembuatan workstation staf, meja direksi eksekutif, meja meeting kapasitas besar, lemari arsip besi/kayu, reception desk, dan sofa lounge.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-brand-cream hover:bg-navy-900 p-8 sm:p-9 rounded-3xl border border-slate-200/80 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 text-navy-950 group-hover:text-brand-amber flex items-center justify-center font-display font-bold text-lg shadow-sm mb-8 transition">
+                        03
+                    </div>
+                    <h3 data-i18n="srv_3_title" class="font-display text-xl font-bold text-navy-950 group-hover:text-white mb-3 transition">
+                        Interior & Custom Furniture
+                    </h3>
+                    <p data-i18n="srv_3_desc" class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed transition">
+                        Perencanaan dan pengerjaan interior rumah, kantor, dan ruang publik serta produksi furnitur kustom sesuai ukuran, desain, dan material pilihan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. KATALOG PRODUK INTERAKTIF -->
+    <section id="katalog" class="py-24 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <p data-i18n="cat_tag" class="text-brand-orange font-display font-bold text-xs uppercase tracking-[0.2em] mb-2">Product Catalog</p>
+                <h2 data-i18n="cat_title" class="font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">Koleksi Produk Unggulan</h2>
+                <p data-i18n="cat_sub" class="text-slate-600 mt-3 text-sm sm:text-base">Pilih kategori di bawah untuk melihat lini produk manufaktur PT Hafidz Olivia Meubel.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="catalog-filters">
+                <button data-filter="all" data-i18n="cat_tab_all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold bg-navy-900 text-white shadow-sm transition">
+                    Semua Produk
+                </button>
+                <button data-filter="sekolah" data-i18n="cat_tab_school" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition">
+                    Furniture Sekolah
+                </button>
+                <button data-filter="kantor" data-i18n="cat_tab_office" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition">
+                    Interior Kantor & Custom
+                </button>
+                <button data-filter="kesehatan" data-i18n="cat_tab_health" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition">
+                    Fasilitas UKS & Lab
+                </button>
+            </div>
+
+            <!-- Grid Katalog -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="catalog-grid">
+                <!-- Item 1 -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="sekolah">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/kursi-siswa.jpeg" alt="Kursi dan Meja Siswa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_1_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-brand-orange">Furniture Sekolah</span>
+                        <h3 data-i18n="prod_1_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Meja & Kursi Siswa Ergonomis</h3>
+                        <p data-i18n="prod_1_desc" class="text-sm text-slate-600 leading-relaxed">Rangka besi kokoh finishing powder coating dengan dudukan dan top table plywood HPL tahan gores.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="sekolah">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/kursi-bundar.jpeg" alt="Kursi Bundar Siswa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_2_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-brand-orange">Furniture Sekolah</span>
+                        <h3 data-i18n="prod_2_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Set Meja Kelompok Hexagonal</h3>
+                        <p data-i18n="prod_2_desc" class="text-sm text-slate-600 leading-relaxed">Desain modular 6-sisi yang mendukung sistem pembelajaran kolaboratif dan diskusi kelompok aktif.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="kesehatan">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/meja-lab.jpeg" alt="Meja Lab dan Lemari" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_3_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-emerald-600">Fasilitas Pendidikan</span>
+                        <h3 data-i18n="prod_3_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Meja Bilik Komputer & Lemari Arsip</h3>
+                        <p data-i18n="prod_3_desc" class="text-sm text-slate-600 leading-relaxed">Meja laboratorium komputer dengan kompartemen CPU rapi serta lemari kaca/besi untuk perpustakaan.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="kesehatan">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/uks.jpeg" alt="Ranjang UKS" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_4_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-emerald-600">Fasilitas UKS</span>
+                        <h3 data-i18n="prod_4_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Ranjang Periksa & Footstep UKS</h3>
+                        <p data-i18n="prod_4_desc" class="text-sm text-slate-600 leading-relaxed">Konstruksi rangka besi cat putih anti karat dengan sandaran kepala adjustable.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="kantor">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/meja-kantor.jpeg" alt="Meja Kantor" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_5_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-navy-800">Interior Kantor Set</span>
+                        <h3 data-i18n="prod_5_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Meja Meeting & Meja Direksi</h3>
+                        <p data-i18n="prod_5_desc" class="text-sm text-slate-600 leading-relaxed">Estetika modern menggunakan multiplex pilihan dengan pelapis HPL motif kayu premium dan manajemen kabel.</p>
+                    </div>
+                </div>
+
+                                <!-- KARTU INTERIOR 1: Backdrop & Ruang Kerja Custom -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="kantor">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/interior-backdrop.jpeg" alt="Backdrop & Interior Custom" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_7_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-navy-800">Interior Fit-Out</span>
+                        <h3 data-i18n="prod_7_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Backdrop & Kabinet Custom</h3>
+                        <p data-i18n="prod_7_desc" class="text-sm text-slate-600 leading-relaxed">Pengerjaan backdrop dinding lobi, ruang pimpinan, dan rak arsip terpadu.</p>
+                    </div>
+                </div>
+
+                <!-- KARTU INTERIOR 2: Meja Resepsionis Custom -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="kantor">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/meja-resepsionis.jpeg" alt="Meja Resepsionis Custom" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_8_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-navy-800">Interior Fit-Out</span>
+                        <h3 data-i18n="prod_8_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Meja Resepsionis Custom</h3>
+                        <p data-i18n="prod_8_desc" class="text-sm text-slate-600 leading-relaxed">Desain kisi-kisi kayu dan HPL motif marmer dengan aksen lampu LED.</p>
+                    </div>
+                </div>
+
+                <!-- KARTU INTERIOR 3: Area Lounge & Ruang Kolaborasi -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="kantor">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/lounge-area.jpeg" alt="Set Furniture Area Lounge & Ruang Kolaborasi" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_9_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-navy-800">Interior Fit-Out</span>
+                        <h3 data-i18n="prod_9_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Area Lounge & Ruang Kolaborasi</h3>
+                        <p data-i18n="prod_9_desc" class="text-sm text-slate-600 leading-relaxed">Penataan area santai dan diskusi modern dengan sofa modular, booth semi-privat, dan panel interior custom.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="catalog-item group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300" data-category="kantor">
+                    <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs">
+                        <img src="assets/sofa.jpeg" alt="Sofa Lounge & Creative Pod" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-7">
+                        <span data-i18n="prod_6_cat" class="text-[11px] font-display font-bold uppercase tracking-wider text-navy-800">Custom Interior</span>
+                        <h3 data-i18n="prod_6_title" class="font-display text-lg font-bold text-navy-950 mt-1 mb-2">Sofa Lounge & Creative Pod</h3>
+                        <p data-i18n="prod_6_desc" class="text-sm text-slate-600 leading-relaxed">Furnitur ruang tunggu kontemporer dan bilik diskusi kustom untuk menciptakan suasana kolaboratif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. WHY CHOOSE US -->
+    <section id="keunggulan" class="py-24 bg-navy-950 bg-arch-grid text-white reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+                <p data-i18n="why_tag" class="text-brand-amber font-display font-bold text-xs uppercase tracking-[0.2em] mb-3">Why Choose Us</p>
+                <h2 data-i18n="why_title" class="font-display text-3xl sm:text-4xl font-bold leading-tight mb-6">
+                    Komitmen Penuh pada Kualitas, Jadwal, dan Garansi.
+                </h2>
+                <p data-i18n="why_p1" class="text-slate-300 leading-relaxed mb-5 text-sm sm:text-base font-light">
+                    Pengalaman sukses menyelesaikan kontrak pengadaan dalam skala besar membuktikan kesehatan finansial dan kesiapan operasional kami. Didukung sumber daya manusia (Man Power) yang berkomitmen profesional sehingga kualitas setiap detail produk terjaga ketat.
+                </p>
+                <p data-i18n="why_p2" class="text-slate-300 leading-relaxed text-sm sm:text-base font-light">
+                    Kami memastikan ketepatan jadwal produksi, pengiriman, dan pemasangan di lokasi, lengkap dengan jaminan perbaikan dan pemeliharaan setelah serah terima pekerjaan.
+                </p>
+            </div>
+
+            <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+                <div class="bg-white/5 border border-white/10 hover:border-brand-amber/60 p-6 rounded-2xl transition">
+                    <span class="text-brand-amber font-display font-bold text-2xl block mb-2">01</span>
+                    <h3 data-i18n="why_1_title" class="font-display font-bold text-lg mb-1">Kesehatan Finansial</h3>
+                    <p data-i18n="why_1_desc" class="text-xs text-slate-400 leading-relaxed">Kesiapan modal dan tata kelola yang solid untuk menopang pengerjaan kontrak skala besar.</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 hover:border-brand-amber/60 p-6 rounded-2xl transition">
+                    <span class="text-brand-amber font-display font-bold text-2xl block mb-2">02</span>
+                    <h3 data-i18n="why_2_title" class="font-display font-bold text-lg mb-1">Kualitas Produk</h3>
+                    <p data-i18n="why_2_desc" class="text-xs text-slate-400 leading-relaxed">Material pilihan bersertifikat TKDN & SVLK dengan kontrol kualitas berlapis.</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 hover:border-brand-amber/60 p-6 rounded-2xl transition">
+                    <span class="text-brand-amber font-display font-bold text-2xl block mb-2">03</span>
+                    <h3 data-i18n="why_3_title" class="font-display font-bold text-lg mb-1">Tenaga Profesional</h3>
+                    <p data-i18n="why_3_desc" class="text-xs text-slate-400 leading-relaxed">Tim ahli fabrikasi besi, perkayuan, finishing, hingga instalasi interior berpengalaman.</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 hover:border-brand-amber/60 p-6 rounded-2xl transition">
+                    <span class="text-brand-amber font-display font-bold text-2xl block mb-2">04</span>
+                    <h3 data-i18n="why_4_title" class="font-display font-bold text-lg mb-1">Jaminan Garansi</h3>
+                    <p data-i18n="why_4_desc" class="text-xs text-slate-400 leading-relaxed">Layanan purna jual berupa jaminan perbaikan dan pemeliharaan pasca serah terima.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. STRUKTUR ORGANISASI -->
+    <section id="organisasi" class="py-24 bg-white reveal">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p data-i18n="org_tag" class="text-brand-orange font-display font-bold text-xs uppercase tracking-[0.2em] mb-2">Organization</p>
+            <h2 data-i18n="org_title" class="font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight mb-14">Struktur Manajemen & Produksi</h2>
+
+            <!-- Pimpinan -->
+            <div class="inline-flex flex-col items-center">
+                <div class="bg-navy-900 text-white px-10 py-4 rounded-2xl shadow-lg border-b-4 border-brand-orange">
+                    <span data-i18n="org_ceo_sub" class="block text-[10px] uppercase tracking-widest text-brand-amber font-semibold">Pimpinan Perusahaan</span>
+                    <span data-i18n="org_ceo_title" class="font-display font-bold text-lg tracking-wide">DIREKTUR</span>
+                </div>
+                <div class="w-px h-10 bg-slate-300"></div>
+            </div>
+
+            <div class="hidden md:block max-w-3xl mx-auto border-t border-slate-300"></div>
+
+            <!-- 3 Lini Produksi -->
+            <div class="grid md:grid-cols-3 gap-6 text-left mt-6 md:mt-0">
+                <!-- Besi -->
+                <div class="flex flex-col items-center">
+                    <div class="hidden md:block w-px h-6 bg-slate-300"></div>
+                    <div class="w-full bg-brand-cream border border-slate-200 p-7 rounded-2xl hover:shadow-md transition">
+                        <span data-i18n="org_div1_tag" class="inline-block text-[11px] font-display font-bold uppercase tracking-wider text-slate-500 mb-1">Divisi 01</span>
+                        <h3 data-i18n="org_div1_head" class="font-display font-bold text-navy-950 text-base mb-3 pb-3 border-b border-slate-200">
+                            Kepala Produksi Bagian Besi
+                        </h3>
+                        <p data-i18n="org_div1_team" class="font-semibold text-xs text-navy-900 mb-1">Tim Produksi Besi</p>
+                        <p data-i18n="org_div1_desc" class="text-xs text-slate-600 leading-relaxed">Fabrikasi rangka, pengelasan presisi, pemotongan besi, dan konstruksi struktur meubel.</p>
+                    </div>
+                </div>
+
+                <!-- Kayu -->
+                <div class="flex flex-col items-center">
+                    <div class="hidden md:block w-px h-6 bg-slate-300"></div>
+                    <div class="w-full bg-brand-cream border border-slate-200 p-7 rounded-2xl hover:shadow-md transition">
+                        <span data-i18n="org_div2_tag" class="inline-block text-[11px] font-display font-bold uppercase tracking-wider text-amber-700 mb-1">Divisi 02</span>
+                        <h3 data-i18n="org_div2_head" class="font-display font-bold text-navy-950 text-base mb-3 pb-3 border-b border-slate-200">
+                            Kepala Produksi Bagian Kayu
+                        </h3>
+                        <p data-i18n="org_div2_team" class="font-semibold text-xs text-navy-900 mb-1">Tim Produksi Kayu</p>
+                        <p data-i18n="org_div2_desc" class="text-xs text-slate-600 leading-relaxed">Pemotongan kayu/multiplex, perakitan komponen, dan konstruksi meubel serta panel interior.</p>
+                    </div>
+                </div>
+
+                <!-- Finishing -->
+                <div class="flex flex-col items-center">
+                    <div class="hidden md:block w-px h-6 bg-slate-300"></div>
+                    <div class="w-full bg-brand-cream border border-slate-200 p-7 rounded-2xl hover:shadow-md transition">
+                        <span data-i18n="org_div3_tag" class="inline-block text-[11px] font-display font-bold uppercase tracking-wider text-brand-orange mb-1">Divisi 03</span>
+                        <h3 data-i18n="org_div3_head" class="font-display font-bold text-navy-950 text-base mb-3 pb-3 border-b border-slate-200">
+                            Kepala Bagian Finishing
+                        </h3>
+                        <p data-i18n="org_div3_team" class="font-semibold text-xs text-navy-900 mb-1">Tim Finishing & QC</p>
+                        <p data-i18n="org_div3_desc" class="text-xs text-slate-600 leading-relaxed">Penghalusan permukaan, pelapisan HPL, pengecatan, polishing, & Quality Control akhir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. KONTAK & FOOTER -->
+    <footer id="kontak" class="relative pt-20 pb-10 text-white bg-cover bg-center bg-no-repeat overflow-hidden"
+    style="background-image: linear-gradient(to right, rgba(7, 17, 32, 0.92) 30%, rgba(11, 25, 44, 0.80) 100%), url('assets/footer-bg.jpeg');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+                <!-- Info Kontak -->
+                <div class="lg:col-span-6">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <div class="inline-flex items-center gap-3.5 mb-6">
+                            <img src="assets/logo-hom.png" alt="Logo PT Hafidz Olivia Meubel" class="h-12 w-auto bg-white px-2.5 py-1.5 rounded-xl object-contain shadow-sm">
+                            <span class="font-display font-bold text-lg tracking-tight">PT HAFIDZ OLIVIA MEUBLE</span>
+                        </div>
+                    </div>
+                    <p data-i18n="footer_desc" class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-md mb-8">
+                        Siap melayani kebutuhan pengadaan furnitur pendidikan, perkantoran, maupun pengerjaan custom interior di seluruh Indonesia.
+                    </p>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <span data-i18n="footer_addr_label" class="block text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">Alamat Kantor & Workshop</span>
+                            <p class="text-slate-200 leading-relaxed">
+                                Kp. Cahayasari, Desa/Kelurahan Cileles, Kec. Jatinangor,<br>
+                                Kab. Sumedang, Provinsi Jawa Barat 45360
+                            </p>
+                        </div>
+                        <div>
+                            <span data-i18n="footer_email_label" class="block text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">Email Resmi</span>
+                            <a href="mailto:homemeubel.1@gmail.com" class="text-brand-amber hover:underline">homemeubel.1@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Ajakan Konsultasi -->
+                <div class="lg:col-span-6 flex items-center">
+                    <!-- Kartu Kanan: Mulai Kerja Sama (Glassmorphism + Terjemahan) -->
+                    <div class="bg-white/10 backdrop-blur-md p-8 sm:p-10 rounded-3xl border border-white/15 shadow-2xl">
+                        <p data-i18n="cta_tag" class="text-brand-amber font-display font-bold text-xs uppercase tracking-[0.2em] mb-3">
+                            Mulai Kerja Sama
+                        </p>
+                        <h3 data-i18n="cta_title" class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug mb-4">
+                            Konsultasikan Kebutuhan Proyek Anda
+                        </h3>
+                        <p data-i18n="cta_desc" class="text-slate-300 text-sm leading-relaxed mb-8">
+                            Hubungi tim marketing & teknis kami untuk permintaan katalog lengkap, penawaran harga (RAB), atau jadwal survei lokasi.
+                        </p>
+                        <a href="https://wa.me/6285950318329" target="_blank" data-i18n="cta_btn" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-sm px-6 py-3.5 rounded-full transition shadow-lg">
+                            Hubungi via WhatsApp →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p data-i18n="footer_copy">&copy; 2026 PT Hafidz Olivia Meubel. Seluruh Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-4">
+                    <span data-i18n="footer_cert1">Sertifikasi TKDN Kemenperin</span>
+                    <span>•</span>
+                    <span data-i18n="footer_cert2">Sertifikasi SVLK</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="wa-float-link" href="https://wa.me/6281234567890?text=Halo%20PT%20Hafidz%20Olivia%20Meubel,%20saya%20tertarik%20dengan%20produk%20di%20website." target="_blank" aria-label="Chat WhatsApp" class="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl hover:scale-105 transition duration-300 flex items-center gap-2">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+
+    <!-- KAMUS DWIBAHASA & INTERAKTIVITAS -->
+    <script>
+        const translations = {
+            id: {
+                nav_home: "Beranda",
+                nav_about: "Tentang Kami",
+                nav_services: "Layanan",
+                nav_catalog: "Katalog",
+                nav_why: "Keunggulan",
+                nav_org: "Organisasi",
+                nav_cta: "Konsultasi Proyek",
+
+                hero_badge: "Resmi Bersertifikat TKDN Kemenperin & SVLK",
+                hero_title_1: "Presisi Manufaktur Furnitur &",
+                hero_title_2: "Interior Terpadu.",
+                hero_desc: "Mitra strategis instansi pemerintah, dunia pendidikan, perkantoran, dan ruang komersial dalam mewujudkan furnitur ergonomis, kokoh, serta tata ruang berstandar tinggi.",
+                hero_btn_1: "Jelajahi Katalog",
+                hero_btn_2: "Profil Perusahaan",
+                hero_img_title: "Workshop & Kantor PT HOM",
+                hero_card_sub: "Kapasitas Produksi",
+                hero_card_title: "Siap Pengadaan Skala Massal",
+
+                trust_1_sub: "Sertifikasi",
+                trust_1_title: "TKDN & SVLK Resmi",
+                trust_2_sub: "Rekam Jejak",
+                trust_2_title: "Instansi Pendidikan & Pemerintah",
+                trust_3_sub: "Fasilitas",
+                trust_3_title: "Workshop Besi & Kayu Mandiri",
+                trust_4_sub: "Layanan",
+                trust_4_title: "One-Stop Interior Fit-Out",
+
+                about_tag: "Tentang Perusahaan",
+                about_title: "Membangun Ruang Belajar & Ruang Kerja yang Inspiratif.",
+                about_p1: "PT Hafidz Olivia Meubel (HOM) adalah perusahaan manufaktur furnitur (meubel) kustom serta layanan penataan ruang (interior fit-out & renovasi) yang berbasis di Jatinangor, Kabupaten Sumedang. Berdiri sejak tahun 2024, kami hadir sebagai mitra strategis bagi instansi pemerintah, sektor komersial, maupun hunian pribadi.",
+                about_p2: "Berbekal rekam jejak penyelesaian proyek pengadaan furnitur pendidikan skala besar untuk Dinas Pendidikan, kami membuktikan kapabilitas penuh dalam produksi massal berstandar ergonomi ketat, manajemen rantai pasok terukur, serta ketepatan waktu pengiriman.",
+                about_p3: "Melalui layanan satu pintu (one-stop solution), klien tidak perlu berkoordinasi dengan banyak vendor berbeda—mulai dari pekerjaan sipil, partisi, plafon, hingga pengisian furnitur kustom ditangani secara terintegrasi oleh tim ahli kami.",
+
+                pillar_1_title: "Rekam Jejak Pengadaan Skala Besar",
+                pillar_1_desc: "Teruji menyelesaikan kontrak pengadaan furnitur pendidikan untuk instansi pemerintah dengan kepatuhan spesifikasi penuh.",
+                pillar_2_title: "Workshop & Mesin Berkapasitas Tinggi",
+                pillar_2_desc: "Didukung tenaga ahli (Man Power) terlatih serta lini produksi fabrikasi besi, kayu, dan finishing mandiri.",
+                pillar_3_title: "Layanan Terpadu Interior Fit-Out",
+                pillar_3_desc: "Solusi menyeluruh dari perencanaan desain ruang, renovasi sipil, hingga instalasi meubel kustom siap pakai.",
+
+                vision_tag: "Visi Perusahaan",
+                vision_title: "Menjadi Perusahaan Manufaktur Furnitur Terkemuka di Indonesia",
+                vision_desc: "Diakui atas standar presisi tinggi, kapasitas produksi yang handal, serta ketepatan waktu dalam setiap solusi penataan ruang.",
+
+                mission_tag: "Misi Perusahaan",
+                mission_1_title: "Kualitas Produk & Layanan Terpadu",
+                mission_1_desc: "Menghadirkan furnitur berstandar tinggi dan solusi ruang yang fungsional, kokoh, serta estetis.",
+                mission_2_title: "Kapasitas & Ketepatan Waktu",
+                mission_2_desc: "Mengoptimalkan Man Power, mesin produksi, dan manajemen lini kerja untuk memenuhi tenggat waktu proyek skala kecil maupun massal.",
+                mission_3_title: "Kemitraan Jangka Panjang",
+                mission_3_desc: "Membangun kepercayaan klien melalui transparansi anggaran, kepatuhan spesifikasi kontrak, dan layanan purna jual yang responsif.",
+
+                srv_tag: "Layanan Kami",
+                srv_title: "Lini Layanan Utama",
+                srv_sub: "Dirancang fleksibel untuk memenuhi standar pengadaan instansi maupun kebutuhan desain arsitektural kustom.",
+                srv_1_title: "Meubel Sekolah & Pendidikan",
+                srv_1_desc: "Produksi meja kursi siswa ergonomis, meja guru, meja diskusi modular, meja lab komputer, lemari arsip kelas, hingga perlengkapan ruang UKS.",
+                srv_2_title: "Meubel Kantor & Komersial",
+                srv_2_desc: "Pembuatan workstation staf, meja direksi eksekutif, meja meeting kapasitas besar, lemari arsip besi/kayu, reception desk, dan sofa lounge.",
+                srv_3_title: "Interior & Custom Furniture",
+                srv_3_desc: "Perencanaan dan pengerjaan interior rumah, kantor, dan ruang publik serta produksi furnitur kustom sesuai ukuran, desain, dan material pilihan.",
+
+                cat_tag: "Katalog Produk",
+                cat_title: "Koleksi Produk Unggulan",
+                cat_sub: "Pilih kategori di bawah untuk melihat lini produk manufaktur PT Hafidz Olivia Meubel.",
+                cat_tab_all: "Semua Produk",
+                cat_tab_school: "Furniture Sekolah",
+                cat_tab_office: "Interior Kantor & Custom",
+                cat_tab_health: "Fasilitas UKS & Lab",
+
+                prod_1_cat: "Furniture Sekolah",
+                prod_1_title: "Meja & Kursi Siswa Ergonomis",
+                prod_1_desc: "Rangka besi kokoh finishing powder coating dengan dudukan dan top table plywood HPL tahan gores.",
+                prod_2_cat: "Furniture Sekolah",
+                prod_2_title: "Set Meja Kelompok Hexagonal",
+                prod_2_desc: "Desain modular 6-sisi yang mendukung sistem pembelajaran kolaboratif dan diskusi kelompok aktif.",
+                prod_3_cat: "Fasilitas Pendidikan",
+                prod_3_title: "Meja Bilik Komputer & Lemari Arsip",
+                prod_3_desc: "Meja laboratorium komputer dengan kompartemen CPU rapi serta lemari kaca/besi untuk perpustakaan.",
+                prod_4_cat: "Fasilitas UKS",
+                prod_4_title: "Ranjang Periksa & Footstep UKS",
+                prod_4_desc: "Konstruksi rangka besi cat putih anti karat dengan sandaran kepala adjustable.",
+                prod_5_cat: "Interior Kantor Set",
+                prod_5_title: "Meja Meeting & Meja Direksi",
+                prod_5_desc: "Estetika modern menggunakan multiplex pilihan dengan pelapis HPL motif kayu premium dan manajemen kabel.",
+                prod_6_cat: "Custom Interior",
+                prod_6_title: "Sofa Lounge & Creative Pod",
+                prod_6_desc: "Furnitur ruang tunggu kontemporer dan bilik diskusi kustom untuk menciptakan suasana kolaboratif.",
+                prod_7_cat: "Interior Fit-Out",
+                prod_7_title: "Backdrop & Kabinet Custom",
+                prod_7_desc: "Pengerjaan backdrop dinding lobi, ruang pimpinan, dan rak arsip terpadu.",
+                prod_8_cat: "Interior Fit-Out",
+                prod_8_title: "Meja Resepsionis Custom",
+                prod_8_desc: "Desain kisi-kisi kayu dan HPL motif marmer dengan aksen lampu LED.",
+                prod_9_cat: "Interior Fit-Out",
+                prod_9_title: "Area Lounge & Ruang Kolaborasi",
+                prod_9_desc: "Penataan area santai dan diskusi modern dengan sofa modular, booth semi-privat, dan panel interior custom.",
+
+                why_tag: "Keunggulan Kami",
+                why_title: "Komitmen Penuh pada Kualitas, Jadwal, dan Garansi.",
+                why_p1: "Pengalaman sukses menyelesaikan kontrak pengadaan dalam skala besar membuktikan kesehatan finansial dan kesiapan operasional kami. Didukung sumber daya manusia (Man Power) yang berkomitmen profesional sehingga kualitas setiap detail produk terjaga ketat.",
+                why_p2: "Kami memastikan ketepatan jadwal produksi, pengiriman, dan pemasangan di lokasi, lengkap dengan jaminan perbaikan dan pemeliharaan setelah serah terima pekerjaan.",
+                why_1_title: "Kesehatan Finansial",
+                why_1_desc: "Kesiapan modal dan tata kelola yang solid untuk menopang pengerjaan kontrak skala besar.",
+                why_2_title: "Kualitas Produk",
+                why_2_desc: "Material pilihan bersertifikat TKDN & SVLK dengan kontrol kualitas berlapis.",
+                why_3_title: "Tenaga Profesional",
+                why_3_desc: "Tim ahli fabrikasi besi, perkayuan, finishing, hingga instalasi interior berpengalaman.",
+                why_4_title: "Jaminan Garansi",
+                why_4_desc: "Layanan purna jual berupa jaminan perbaikan dan pemeliharaan pasca serah terima.",
+
+                org_tag: "Struktur Organisasi",
+                org_title: "Struktur Manajemen & Produksi",
+                org_ceo_sub: "Pimpinan Perusahaan",
+                org_ceo_title: "DIREKTUR",
+                org_div1_tag: "Divisi 01",
+                org_div1_head: "Kepala Produksi Bagian Besi",
+                org_div1_team: "Tim Produksi Besi",
+                org_div1_desc: "Fabrikasi rangka, pengelasan presisi, pemotongan besi, dan konstruksi struktur meubel.",
+                org_div2_tag: "Divisi 02",
+                org_div2_head: "Kepala Produksi Bagian Kayu",
+                org_div2_team: "Tim Produksi Kayu",
+                org_div2_desc: "Pemotongan kayu/multiplex, perakitan komponen, dan konstruksi meubel serta panel interior.",
+                org_div3_tag: "Divisi 03",
+                org_div3_head: "Kepala Bagian Finishing",
+                org_div3_team: "Tim Finishing & QC",
+                org_div3_desc: "Penghalusan permukaan, pelapisan HPL, pengecatan, polishing, & Quality Control akhir.",
+
+                footer_desc: "Siap melayani kebutuhan pengadaan furnitur pendidikan, perkantoran, maupun pengerjaan custom interior di seluruh Indonesia.",
+                footer_addr_label: "Alamat Kantor & Workshop",
+                footer_email_label: "Email Resmi",
+                cta_tag: "Mulai Kerja Sama",
+                cta_title: "Konsultasikan Kebutuhan Proyek Anda",
+                cta_desc: "Hubungi tim marketing & teknis kami untuk permintaan katalog lengkap, penawaran harga (RAB), atau jadwal survei lokasi.",
+                cta_btn: "Hubungi via WhatsApp",
+                footer_copy: "© 2026 PT Hafidz Olivia Meubel. Seluruh Hak Cipta Dilindungi.",
+                footer_cert1: "Sertifikasi TKDN Kemenperin",
+                footer_cert2: "Sertifikasi SVLK"
+            },
+            en: {
+                nav_home: "Home",
+                nav_about: "About Us",
+                nav_services: "Services",
+                nav_catalog: "Catalog",
+                nav_why: "Why Us",
+                nav_org: "Organization",
+                nav_cta: "Project Consultation",
+
+                hero_badge: "Officially Certified by TKDN Kemenperin & SVLK",
+                hero_title_1: "Precision Furniture Manufacturing &",
+                hero_title_2: "Integrated Interior Fit-Out.",
+                hero_desc: "A strategic partner for government institutions, educational sectors, corporate offices, and commercial spaces in delivering ergonomic, durable furniture and high-standard interior solutions.",
+                hero_btn_1: "Explore Catalog",
+                hero_btn_2: "Company Profile",
+                hero_img_title: "PT HOM Workshop & Office",
+                hero_card_sub: "Production Capacity",
+                hero_card_title: "Ready for Mass Procurement",
+
+                trust_1_sub: "Certifications",
+                trust_1_title: "Official TKDN & SVLK",
+                trust_2_sub: "Track Record",
+                trust_2_title: "Educational & Gov Institutions",
+                trust_3_sub: "Facilities",
+                trust_3_title: "In-House Metal & Wood Workshops",
+                trust_4_sub: "Solutions",
+                trust_4_title: "One-Stop Interior Fit-Out",
+
+                about_tag: "Company Overview",
+                about_title: "Building Inspiring Learning & Working Environments.",
+                about_p1: "PT Hafidz Olivia Meubel (HOM) is a custom furniture manufacturing company and spatial arrangement service provider (interior fit-out & renovation) based in Jatinangor, Sumedang Regency. Established in 2024, we serve as a strategic partner for government agencies, commercial sectors, and private residences.",
+                about_p2: "Backed by a proven track record of completing large-scale educational furniture procurement projects for the Department of Education, we demonstrate full capability in strict ergonomic mass production, measurable supply chain management, and punctual delivery.",
+                about_p3: "Through our one-stop solution, clients no longer need to coordinate with multiple separate vendors—from civil works, partitions, and ceilings to custom furniture installation, everything is handled seamlessly by our expert team.",
+
+                pillar_1_title: "Large-Scale Procurement Track Record",
+                pillar_1_desc: "Proven experience executing educational furniture procurement contracts for government institutions with full specification compliance.",
+                pillar_2_title: "High-Capacity Workshop & Machinery",
+                pillar_2_desc: "Supported by skilled manpower and dedicated in-house production lines for metal fabrication, woodworking, and finishing.",
+                pillar_3_title: "Integrated Interior Fit-Out Services",
+                pillar_3_desc: "End-to-end solutions ranging from spatial design planning and civil renovation to turnkey custom furniture installation.",
+
+                vision_tag: "Our Vision",
+                vision_title: "To Become Indonesia's Leading Furniture Manufacturing Company",
+                vision_desc: "Recognized for high-precision standards, reliable production capacity, and on-time delivery in every spatial solution.",
+
+                mission_tag: "Our Mission",
+                mission_1_title: "Product Quality & Integrated Services",
+                mission_1_desc: "Delivering high-standard furniture and spatial solutions that are functional, durable, and aesthetically refined.",
+                mission_2_title: "Capacity & Punctuality",
+                mission_2_desc: "Optimizing manpower, production machinery, and workflow management to meet deadlines for both small-scale and mass projects.",
+                mission_3_title: "Long-Term Partnership",
+                mission_3_desc: "Building client trust through budget transparency, strict contract compliance, and responsive after-sales support.",
+
+                srv_tag: "Our Services",
+                srv_title: "Core Service Lines",
+                srv_sub: "Flexibly tailored to meet institutional procurement standards as well as bespoke architectural design requirements.",
+                srv_1_title: "School & Educational Furniture",
+                srv_1_desc: "Manufacturing ergonomic student desks and chairs, teacher desks, modular discussion tables, computer lab stations, classroom cabinets, and clinic equipment.",
+                srv_2_title: "Office & Commercial Furniture",
+                srv_2_desc: "Crafting staff workstations, executive desks, large-capacity conference tables, steel/wooden filing cabinets, reception desks, and lounge sofas.",
+                srv_3_title: "Interior & Custom Furniture",
+                srv_3_desc: "Planning and executing residential, office, and commercial interiors along with custom furniture tailored to exact dimensions, designs, and materials.",
+
+                cat_tag: "Product Catalog",
+                cat_title: "Featured Product Collection",
+                cat_sub: "Select a category below to explore PT Hafidz Olivia Meubel's manufacturing product lines.",
+                cat_tab_all: "All Products",
+                cat_tab_school: "School Furniture",
+                cat_tab_office: "Office & Custom Interior",
+                cat_tab_health: "Clinic & Lab Facilities",
+
+                prod_1_cat: "School Furniture",
+                prod_1_title: "Ergonomic Student Desk & Chair",
+                prod_1_desc: "Heavy-duty powder-coated steel frame paired with scratch-resistant HPL plywood seat and tabletop.",
+                prod_2_cat: "School Furniture",
+                prod_2_title: "Hexagonal Group Discussion Set",
+                prod_2_desc: "6-sided modular design engineered to encourage collaborative learning and active classroom discussions.",
+                prod_3_cat: "Educational Facilities",
+                prod_3_title: "Computer Lab Booth & Filing Cabinet",
+                prod_3_desc: "Partitioned computer lab desks with dedicated CPU compartments alongside glass/steel library cabinets.",
+                prod_4_cat: "School Clinic (UKS)",
+                prod_4_title: "Medical Examination Bed & Footstep",
+                prod_4_desc: "Anti-rust white coated steel frame featuring an adjustable headrest and hygienic synthetic leather mattress.",
+                prod_5_cat: "Office Interior Set",
+                prod_5_title: "Conference & Executive Desks",
+                prod_5_desc: "Modern aesthetics crafted from select multiplex finished with premium wood-grain HPL and integrated cable management.",
+                prod_6_cat: "Custom Interior",
+                prod_6_title: "Lounge Sofa & Creative Pod",
+                prod_6_desc: "Contemporary reception seating and custom acoustic discussion pods designed to foster workspace collaboration.",
+                prod_7_cat: "Interior Fit-Out",
+                prod_7_title: "Custom Backdrop & Cabinetry",
+                prod_7_desc: "Lobby wall backdrops, executive office setups, and integrated filing cabinets.",
+                prod_8_cat: "Interior Fit-Out",
+                prod_8_title: "Custom Reception Desk",
+                prod_8_desc: "Wooden slat and marble-patterned HPL designs accented with LED strip lighting.",
+                prod_9_cat: "Interior Fit-Out",
+                prod_9_title: "Lounge & Collaborative Area",
+                prod_9_desc: "Modern relaxation and discussion zones featuring modular sofas, semi-private booths, and custom interior panels.",
+
+                why_tag: "Why Choose Us",
+                why_title: "Unwavering Commitment to Quality, Schedule, and Warranty.",
+                why_p1: "Our track record of successfully completing large-scale procurement contracts demonstrates our financial health and operational readiness. Backed by dedicated professionals, every product detail undergoes strict quality control.",
+                why_p2: "We guarantee punctual production, delivery, and on-site installation schedules, complete with repair and maintenance warranties after project handover.",
+                why_1_title: "Financial Soundness",
+                why_1_desc: "Solid capital readiness and corporate governance to support large-scale procurement contracts.",
+                why_2_title: "Product Quality",
+                why_2_desc: "TKDN & SVLK certified materials processed through multi-stage quality assurance.",
+                why_3_title: "Professional Workforce",
+                why_3_desc: "Experienced specialists across metal fabrication, woodworking, finishing, and interior installation.",
+                why_4_title: "After-Sales Warranty",
+                why_4_desc: "Comprehensive post-handover repair and maintenance guarantee for complete peace of mind.",
+
+                org_tag: "Organization",
+                org_title: "Management & Production Structure",
+                org_ceo_sub: "Company Leadership",
+                org_ceo_title: "DIRECTOR",
+                org_div1_tag: "Division 01",
+                org_div1_head: "Head of Metal Production",
+                org_div1_team: "Metal Production Team",
+                org_div1_desc: "Frame fabrication, precision welding, steel cutting, and structural furniture assembly.",
+                org_div2_tag: "Division 02",
+                org_div2_head: "Head of Wood Production",
+                org_div2_team: "Wood Production Team",
+                org_div2_desc: "Wood and multiplex cutting, component assembly, and furniture/interior panel construction.",
+                org_div3_tag: "Division 03",
+                org_div3_head: "Head of Finishing Division",
+                org_div3_team: "Finishing & QC Team",
+                org_div3_desc: "Surface sanding, HPL lamination, spray painting, polishing, and final Quality Control.",
+
+                footer_desc: "Ready to serve educational furniture procurement, corporate office furnishing, and custom interior projects across Indonesia.",
+                footer_addr_label: "Office & Workshop Address",
+                footer_email_label: "Official Email",
+                cta_tag: "Start Collaborating",
+                cta_title: "Consult Your Project Requirements",
+                cta_desc: "Contact our marketing & technical team for the complete product catalog, budget quotation (RAB), or site survey scheduling.",
+                cta_btn: "Contact via WhatsApp",
+                footer_copy: "© 2026 PT Hafidz Olivia Meubel. All Rights Reserved.",
+                footer_cert1: "TKDN Kemenperin Certified",
+                footer_cert2: "SVLK Certified"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+
+            // Terjemahkan seluruh elemen dengan atribut data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Perbarui gaya tombol switcher (Desktop & Mobile)
+            const activeClasses = ['bg-navy-900', 'text-white'];
+            const inactiveClasses = ['text-slate-600'];
+
+            ['desktop', 'mobile'].forEach(mode => {
+                const btnId = document.getElementById(`btn-id-${mode}`);
+                const btnEn = document.getElementById(`btn-en-${mode}`);
+                if (lang === 'id') {
+                    btnId.classList.add(...activeClasses);
+                    btnId.classList.remove(...inactiveClasses);
+                    btnEn.classList.remove(...activeClasses);
+                    btnEn.classList.add(...inactiveClasses);
+                } else {
+                    btnEn.classList.add(...activeClasses);
+                    btnEn.classList.remove(...inactiveClasses);
+                    btnId.classList.remove(...activeClasses);
+                    btnId.classList.add(...inactiveClasses);
+                }
+            });
+
+            // Perbarui teks pesan otomatis WhatsApp sesuai bahasa
+            const waNumber = "6281234567890"; // Ganti dengan nomor WhatsApp resmi PT HOM
+            const waText = lang === 'id'
+                ? "Halo%20PT%20Hafidz%20Olivia%20Meubel,%20saya%20ingin%20berkonsultasi%20mengenai%20pengadaan%20furnitur/interior."
+                : "Hello%20PT%20Hafidz%20Olivia%20Meubel,%20I%20would%20like%20to%20consult%20regarding%20furniture/interior%20procurement.";
+
+            document.getElementById('wa-footer-link').href = `https://wa.me/${waNumber}?text=${waText}`;
+            document.getElementById('wa-float-link').href = `https://wa.me/${waNumber}?text=${waText}`;
+        }
+
+        // Toggle Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Filter Kategori Katalog Interaktif
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const catalogItems = document.querySelectorAll('.catalog-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-navy-900', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                btn.classList.add('bg-navy-900', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+                catalogItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Animasi Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    </script>
+</body>
+</html>
